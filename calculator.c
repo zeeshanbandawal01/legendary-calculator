@@ -1,35 +1,49 @@
 #include <stdio.h>
 #include "head.h"
 
-int main()
-{
-    double a,b;
+int main() {
+    double a, b;
+    int choice;
+
     printf("Welcome to the legendary Calculator!!!\n");
 
-  
-        printf("Please enter two numbers or type \"-9999\" to exit: \n");
-       while(scanf("%lf %lf", &a , &b )==2)
-       {
-        if(a == -9999 || b== -9999)
-            {
-                printf("legendary calculator closing...\n");
-                return 0;
-            }
+    while (1) {
+        printf("\nChoose an operation:\n");
+        printf("1. Addition\n");
+        printf("2. Subtraction\n");
+        printf("3. Multiplication\n");
+        printf("4. Division\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
 
-        double addition = add(a,b);
-            printf("addition: %.2lf\n", addition);
+        if (choice == 5) {
+            printf("Legendary calculator closing...\n");
+            break;
+        }
 
-        double subtraction = subtract(a,b);
-            printf("subtraction: %.2lf\n", subtraction);
+        printf("Enter two numbers: ");
+        scanf("%lf %lf", &a, &b);
 
-        double multiplication = multiply(a,b);
-            printf("multiplication: %.2lf\n", multiplication);
+        if (choice == 1) {
+            printf("Result: %.2lf\n", add(a, b));
+        } 
+        else if (choice == 2) {
+            printf("Result: %.2lf\n", subtract(a, b));
+        } 
+        else if (choice == 3) {
+            printf("Result: %.2lf\n", multiply(a, b));
+        } 
+        else if (choice == 4) {
+            if (b == 0)
+                printf("Error: Division by zero not allowed.\n");
+            else
+                printf("Result: %.2lf\n", divide(a, b));
+        } 
+        else {
+            printf("Invalid choice. Try again.\n");
+        }
+    }
 
-        double division = divide(a,b);
-            printf("division: %.2lf\n", division);
-            printf("-------------------\n");
-             printf("Please enter two numbers or type \"-9999\" to exit: \n");
-
-       }
-
+    return 0;
 }
